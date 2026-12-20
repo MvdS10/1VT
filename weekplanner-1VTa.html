@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Wijzerplanner">
+<title>Weekplanner · Mathematics · 1VTa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
+<style>
+:root { --navy: #111152; --blue: #3D3F92; --purple: #7D2078; --purple-brand: #9D3F96; --red: #C92620;
+  --ink: #222044; --muted: #62627F; --canvas: #F7F7FB; --surface: #FFFFFF; --border: #DDDEEE;
+  --lilac-light: #F0EFF9; --pink-light: #F6E5F2; --peach-light: #FBEDE7; --nu: #FFF8D9;
+  --math: Cambria, Georgia, "Times New Roman", serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: Figtree, "Avenir Next", "Segoe UI", Arial, sans-serif; }
+a { color: var(--blue); }
+.label { font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--purple); }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 32px 64px; display: flex; flex-direction: column; gap: 24px; }
+.terug { align-self: flex-start; font-size: 16px; font-weight: 700; text-decoration: none; }
+.terug:hover { text-decoration: underline; }
+.kop { background: linear-gradient(135deg, var(--lilac-light) 0%, var(--pink-light) 55%, var(--peach-light) 100%);
+  border: 1px solid var(--border); border-radius: 28px; padding: 32px 40px;
+  display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-end; justify-content: space-between; }
+.kop .tekst { display: flex; flex-direction: column; gap: 10px; }
+.merkbalk { display: flex; gap: 4px; }
+.merkbalk span { width: 28px; height: 6px; border-radius: 3px; }
+.kop h1 { margin: 0; font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; color: var(--navy); }
+.kop p { margin: 0; font-size: 18px; }
+.toetsen { display: flex; flex-direction: column; gap: 10px; min-width: 280px; }
+.toets { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px 20px; display: flex; gap: 16px; align-items: center; }
+.toets .vorm { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px; background: var(--navy); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; }
+.toets .wat { font-weight: 800; color: var(--navy); font-size: 17px; }
+.toets .wanneer { font-size: 15px; color: var(--muted); }
+.toets .nog { font-size: 15px; font-weight: 700; color: var(--purple); }
+.planner { background: var(--surface); border: 1px solid var(--border); border-radius: 28px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+thead th { background: var(--navy); color: #fff; text-align: left; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 14px 16px; }
+td { padding: 16px; vertical-align: top; border-top: 1px solid var(--border); font-size: 16px; }
+tr.weekstart td { border-top: 2px solid #C9CAE3; }
+td.wk { font-weight: 800; color: var(--navy); width: 56px; }
+td.dag { font-weight: 700; width: 56px; }
+td.datum { color: var(--muted); width: 72px; font-variant-numeric: tabular-nums; }
+td.onderwerp { width: 44%; }
+.les-titel { font-size: 18px; font-weight: 700; color: var(--navy); }
+.les-titel .par { font-family: var(--math); font-weight: 700; }
+.ikkan { margin-top: 4px; font-size: 15px; color: var(--muted); }
+.ikkan b { color: var(--purple); font-weight: 700; }
+.open { display: inline-flex; align-items: center; gap: 6px; margin: 10px 6px 0 0; padding: 8px 14px; border-radius: 999px;
+  background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; }
+.open:hover { background: var(--navy); }
+.open:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+td.vragen { line-height: 1.6; }
+td.vragen b { color: var(--navy); }
+td.opm { color: var(--muted); font-size: 15px; }
+tr.vakantie td { background: var(--lilac-light); color: var(--navy); font-weight: 700; text-align: center; padding: 14px 16px; }
+tr.toetsdag td { background: var(--peach-light); }
+tr.toetsdag .les-titel { color: var(--red); }
+tr.voorbij td { opacity: .55; }
+tr.nu td { background: var(--nu); }
+tr.nu td:first-child { box-shadow: inset 6px 0 0 var(--purple); }
+.badge { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; background: var(--purple);
+  color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+.voet { font-size: 14px; color: var(--muted); padding: 0 8px; }
+tr.weekkop { display: none; }
+@media (max-width: 760px) {
+  main { padding: 16px 12px 48px; gap: 16px; }
+  .kop { padding: 24px 20px; border-radius: 22px; }
+  .kop h1 { font-size: 32px; }
+  .toetsen { min-width: 0; width: 100%; }
+  .planner { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: auto !important; }
+  tr { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; margin-bottom: 10px; padding: 14px 16px;
+    display: grid; grid-template-columns: auto auto 1fr; gap: 2px 10px; }
+  td { border: 0 !important; padding: 0; }
+  td.wk, td.onderwerp:empty, td.vragen:empty, td.opm:empty { display: none; }
+  td.dag, td.datum { font-size: 15px; }
+  td.onderwerp, td.vragen, td.opm { grid-column: 1 / -1; }
+  td.onderwerp { margin-top: 6px; }
+  td.vragen { margin-top: 8px; }
+  td.vragen::before { content: attr(data-kop) " "; font-weight: 700; color: var(--muted); }
+  td.opm { margin-top: 6px; }
+  tr.vakantie { display: block; text-align: center; background: var(--lilac-light); }
+  tr.vakantie td { background: transparent; padding: 0; }
+  tr.toetsdag { background: var(--peach-light); }
+  tr.nu { background: var(--nu); border: 2px solid var(--purple); }
+  tr.nu td, tr.toetsdag td { background: transparent; }
+  tr.nu td:first-child { box-shadow: none; }
+  tr.weekkop { background: transparent; border: 0; padding: 10px 4px 2px; margin: 0; display: block; }
+  tr.weekkop td { font-weight: 800; color: var(--purple); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+}
+@media print { body { background: #fff; } .terug, .open, .badge { display: none; } tr.nu td { background: none; } tr.voorbij td { opacity: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="terug" id="terug" href="./"></a>
+  <section class="kop">
+    <div class="tekst">
+      <div class="merkbalk" aria-hidden="true"><span style="background: var(--blue)"></span><span style="background: var(--purple-brand)"></span><span style="background: var(--red)"></span></div>
+      <span class="label" id="label"></span>
+      <h1 id="titel"></h1>
+      <p id="sub"></p>
+    </div>
+    <div class="toetsen" id="toetsen" aria-label="Tests"></div>
+  </section>
+  <div class="planner">
+    <table>
+      <thead><tr id="koppen"></tr></thead>
+      <tbody id="rijen"></tbody>
+    </table>
+  </div>
+  <p class="voet" id="voet"></p>
+</main>
+<script>
+const PLANNER = {"taal":"en","titel":"Mathematics · 1VTa","sub":"2026–2027","teksten":{"weekplanner":"Weekplanner","alleLessen":"← All lessons","openLes":"Open lesson","openHerhaling":"Open review","openFormatief":"Open formative lesson","vandaag":"Today","volgende":"Next lesson","nu":"Now","nog1":"1 lesson until the test","nogN":"{n} lessons until the test","telt":"weight","opgaven":"Exercises:","week":"Week","geenLinks":"The links to the lessons could not be loaded. Use ‘All lessons’ to find your lesson.","toetsen":"Tests","ikKan":"I can:","koppen":["Wk","Day","Date","Topic","Check-your-understanding questions","Comment"],"dagen":["Su","Mo","Tu","We","Th","Fr","Sa"],"maanden":["January","February","March","April","May","June","July","August","September","October","November","December"]},"toetsen":[{"leerstof":"CH4 Processing data, §4.1 to §4.4","wanneer":"Monday 25 January 2027 · week 4","vorm":"ST","telt":"","van":"2027-01-25","tot":"2027-01-25"},{"leerstof":"CH6 Equations, §6.1 to §6.5","wanneer":"Friday 19 February 2027 · week 7","vorm":"ST","telt":"","van":"2027-02-19","tot":"2027-02-19"},{"leerstof":"CH5 Geometric calculations, §5.1 to §5.5","wanneer":"Monday 15 March 2027 · week 11","vorm":"ST","telt":"","van":"2027-03-15","tot":"2027-03-15"}],"rijen":[{"soort":"les","datum":"2027-01-04","les":"§4.1A","ikkan":["make and use frequency tables","calculate the mean"],"kern":["6","8","10","11"],"extra":["21"]},{"soort":"les","datum":"2027-01-07","les":"§4.1B","ikkan":["round numbers","round numbers in real-life situations"],"kern":["12","16","17","18","19"],"extra":["14","20","22"]},{"soort":"les","datum":"2027-01-08","les":"§4.2A","ikkan":["recognise and simplify ratios"],"kern":["25","27","28","30","31"],"extra":["26","39","40"]},{"soort":"les","datum":"2027-01-11","les":"§4.2B","ikkan":["calculate with scale"],"kern":["32","33","34","37","38"],"extra":["36","41"]},{"soort":"les","datum":"2027-01-12","les":"§4.3A","ikkan":["convert between percentages, fractions and ratios"],"kern":["45","48","49","51"],"extra":["46","50"]},{"soort":"geen","datum":"2027-01-14","opm":"Study day – no lessons"},{"soort":"les","datum":"2027-01-15","les":"§4.3B","ikkan":["calculate a part or a percentage"],"kern":["56","57","58","59","61"],"extra":["60","62","64"]},{"soort":"formatief","datum":"2027-01-18","les":"Formative lesson","hoofdstuk":"4"},{"soort":"les","datum":"2027-01-19","les":"§4.4A+B","ikkan":["read and interpret graphs and charts","calculate sector angles in pie charts"],"kern":["69","70","71","72","73","74","76"]},{"soort":"herhaling","datum":"2027-01-21","les":"Recap","hoofdstuk":"4","kern":["test preparation 98","100","103","104","108"],"extra":["test preparation 97","99","101","102","105","106","109"]},{"soort":"geen","datum":"2027-01-22","opm":"Tailored learning day – no lessons"},{"soort":"toets","datum":"2027-01-25","les":"Test CH4","opm":"Test §4.1 to §4.4"},{"soort":"les","datum":"2027-01-26","les":"§6.1A","ikkan":["recognise the gradient and the y-intercept"],"kern":["6","7","9","10","11","12"]},{"soort":"les","datum":"2027-01-28","les":"§6.1B","ikkan":["set up linear formulas"],"kern":["13","14","16","18"],"extra":["19","20"]},{"soort":"les","datum":"2027-01-29","les":"§6.2A","ikkan":["check whether a number is a solution of an equation","explain and use the balance method"],"kern":["23","25","26","27","28"],"extra":["39"]},{"soort":"les","datum":"2027-02-01","les":"§6.2B","ikkan":["solve linear equations"],"kern":["30","31","33","34","35"],"extra":["36"]},{"soort":"les","datum":"2027-02-02","les":"§6.3A","ikkan":["recognise types of straight lines"],"kern":["41","42","43","44","46"]},{"soort":"les","datum":"2027-02-04","les":"§6.3B","ikkan":["set up linear formulas"],"kern":["47","48","50","51","52"],"extra":["54","55"]},{"soort":"formatief","datum":"2027-02-05","les":"Formative lesson","hoofdstuk":"6"},{"soort":"les","datum":"2027-02-08","les":"§6.4A","ikkan":["recognise and combine like terms"],"kern":["58","60"],"extra":["70","71"]},{"soort":"les","datum":"2027-02-09","les":"§6.4B","ikkan":["solve linear equations"],"kern":["61","63","64"]},{"soort":"les","datum":"2027-02-11","les":"§6.4C","ikkan":["solve linear equations with fractions"],"kern":["66","67","68"],"extra":["69","72"]},{"soort":"les","datum":"2027-02-12","les":"§6.5A+B","ikkan":["calculate points of intersection of graphs"],"kern":["76","77","78","80","81"]},{"soort":"geen","datum":"2027-02-15","opm":"Speaking contest (1st and 2nd period) – no lesson"},{"soort":"les","datum":"2027-02-16","les":"§6.5C","ikkan":["set up equations"],"kern":["83","84"],"extra":["86","89"]},{"soort":"herhaling","datum":"2027-02-18","les":"Recap","hoofdstuk":"6","kern":["test preparation 93","96","98","100","102","105"],"extra":["test preparation 91","97","101","103","104","106","107"]},{"soort":"toets","datum":"2027-02-19","les":"Test CH6","opm":"Test §6.1 to §6.5"},{"soort":"vakantie","van":"2027-02-20","tot":"2027-02-28","tekst":"Spring break: 20 February to 28 February"},{"soort":"les","datum":"2027-03-01","les":"§5.1A","ikkan":["convert units of length"],"kern":["5","7","9","11","12"],"extra":["13","22"]},{"soort":"les","datum":"2027-03-02","les":"§5.1B","ikkan":["convert units of time","calculate speed"],"kern":["14","15","18","20"],"extra":["21","23"]},{"soort":"les","datum":"2027-03-04","les":"§5.2","ikkan":["calculate the perimeter of flat shapes","convert units of area"],"kern":["28","30","32","33","34","37","38"],"extra":["31","35","41"]},{"soort":"les","datum":"2027-03-05","les":"§5.3","ikkan":["calculate the area of triangles","calculate the area of combined shapes"],"kern":["47","49","50","51","53","54"],"extra":["55","56"]},{"soort":"formatief","datum":"2027-03-08","les":"Formative lesson","hoofdstuk":"5"},{"soort":"les","datum":"2027-03-09","les":"§5.4","ikkan":["calculate the circumference of a circle","calculate the area of a circle"],"kern":["61","63","66","68","69"],"extra":["64","71"]},{"soort":"les","datum":"2027-03-11","les":"§5.5","ikkan":["convert units of volume","convert units of weight"],"kern":["75","76","81","83","87","89"],"extra":["84","88"]},{"soort":"herhaling","datum":"2027-03-12","les":"Recap","hoofdstuk":"5","kern":["test preparation 95","96","100","103","105","106"],"extra":["test preparation 97","98","99","101","102","104","107","108"]},{"soort":"toets","datum":"2027-03-15","les":"Test CH5","opm":"Test §5.1 to §5.5"}]};
+
+"use strict";
+const P = PLANNER, T = P.teksten;
+const OP_PAGES = location.hostname.endsWith(".github.io");
+const vraag = new URLSearchParams(location.search);
+const proefSite = (vraag.get("site") || "").match(/^([\w-]+)\/([\w.-]+)$/);   // alleen om buiten de site te bekijken: ?site=MvdS10/HavoBB-WisA
+const GEBRUIKER = OP_PAGES ? location.hostname.split(".")[0] : proefSite ? proefSite[1] : "";
+const REPO = OP_PAGES ? location.pathname.split("/")[1] : proefSite ? proefSite[2] : "";
+const SITE = OP_PAGES ? "./" : GEBRUIKER ? "https://" + GEBRUIKER.toLowerCase() + ".github.io/" + REPO + "/" : "";
+const CACHE_SLEUTEL = "weekplanner-lessen-v1-" + REPO, CACHE_DUUR = 5 * 60 * 1000;
+const proefDatum = vraag.get("datum");
+const p2 = (n) => String(n).padStart(2, "0");
+const isoVan = (d) => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+const VANDAAG = proefDatum && /^\d{4}-\d{2}-\d{2}$/.test(proefDatum) ? proefDatum : isoVan(new Date());
+const alsDatum = (iso) => { const [j, m, d] = iso.split("-").map(Number); return new Date(j, m - 1, d); };
+function weekVan(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), dag = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - dag);
+  return Math.ceil(((t - new Date(Date.UTC(t.getUTCFullYear(), 0, 1))) / 86400000 + 1) / 7);
+}
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const kort = (iso) => { const d = alsDatum(iso); return d.getDate() + " " + T.maanden[d.getMonth()].slice(0, 3); };
+
+document.documentElement.lang = P.taal;
+document.title = T.weekplanner + " · " + P.titel;
+document.getElementById("titel").textContent = P.titel;
+document.getElementById("sub").textContent = P.sub;
+document.getElementById("label").textContent = T.weekplanner;
+const terug = document.getElementById("terug");
+if (SITE) { terug.href = SITE; terug.textContent = T.alleLessen; } else terug.remove();
+document.getElementById("koppen").innerHTML = T.koppen.map((k) => "<th>" + esc(k) + "</th>").join("");
+
+// De toetsen die nog komen (anders de laatste), met het aantal lessen tot de toets.
+const lessenTot = (iso) => P.rijen.filter((r) => r.datum && r.les && r.soort !== "toets" && r.datum >= VANDAAG && r.datum < iso).length;
+let komend = P.toetsen.filter((t) => t.tot >= VANDAAG);
+if (!komend.length) komend = P.toetsen.slice(-1);
+document.getElementById("toetsen").innerHTML = komend.slice(0, 3).map((t) => {
+  let nog = "";
+  if (t.van > VANDAAG) { const n = lessenTot(t.van); nog = '<div class="nog">' + esc((n === 1 ? T.nog1 : T.nogN).replace("{n}", n)) + "</div>"; }
+  else if (t.van <= VANDAAG && VANDAAG <= t.tot) nog = '<div class="nog">' + esc(T.vandaag) + "</div>";
+  return '<div class="toets"><div class="vorm">' + esc(t.vorm) + '</div><div><div class="wat">' + esc(t.leerstof) + '</div><div class="wanneer">' +
+    esc(t.wanneer) + (t.telt ? " · " + esc(T.telt) + " " + esc(t.telt) : "") + "</div>" + nog + "</div></div>";
+}).join("");
+
+// "Nu": de vakantie waar we in zitten, of de eerste dag vanaf vandaag met een les of een toets.
+const nuIndex = P.rijen.findIndex((r) => r.soort === "vakantie" ? (r.van <= VANDAAG && VANDAAG <= r.tot) : (r.datum >= VANDAAG && (r.les || r.datum === VANDAAG)));
+
+/** "§4.1A Productregel" -> ["4.1A"]; "§4.1A+B ..." -> ["4.1A", "4.1B"]; geen paragraaf -> []. */
+function paragrafenVan(les) {
+  const m = (les || "").match(/^§(\d+\.\d+)([A-Z](?:\+[A-Z])*)?/);
+  if (!m) return [];
+  return m[2] ? m[2].split("+").map((l) => m[1] + l) : [m[1]];
+}
+
+function teken(links) {
+  const uit = [];
+  let vorige = null;
+  P.rijen.forEach((r, i) => {
+    const kl = i === nuIndex ? ["nu"] : [];
+    if (r.soort === "vakantie") {
+      vorige = null;
+      uit.push('<tr class="vakantie ' + kl.join(" ") + '" id="rij-' + i + '"><td colspan="6">' + (i === nuIndex ? '<span class="badge">' + esc(T.nu) + "</span><br>" : "") + esc(r.tekst) + "</td></tr>");
+      return;
+    }
+    const d = alsDatum(r.datum), wk = weekVan(d), nieuw = wk !== vorige;
+    vorige = wk;
+    if (nieuw) { kl.push("weekstart"); uit.push('<tr class="weekkop"><td>' + esc(T.week) + " " + wk + "</td></tr>"); }
+    if ((r.tot || r.datum) < VANDAAG) kl.push("voorbij");
+    if (r.soort === "toets") kl.push("toetsdag");
+    let ow = "";
+    if (i === nuIndex) ow += '<span class="badge">' + esc(r.datum === VANDAAG ? T.vandaag : T.volgende) + "</span><br>";
+    if (r.les) {
+      ow += '<div class="les-titel">' + esc(r.les).replace(/^(§[\d.]+[A-Z+]*)/, '<span class="par">$1</span>') + "</div>";
+      for (const doel of r.ikkan || []) ow += '<div class="ikkan"><b>' + esc(T.ikKan) + "</b> " + esc(doel) + "</div>";
+      if (r.soort !== "toets") for (const p of paragrafenVan(r.les)) if (links[p]) ow += '<a class="open" href="' + esc(SITE + links[p]) + '">' + esc(T.openLes) + " " + esc(p) + " →</a>";
+      // herhaling en formatieve les: H4-les08-herhaling.html, H4-les07-formatief.html (LESNAAM.md)
+      if (r.hoofdstuk) for (const s of (r.soort === "beide" ? ["formatief", "herhaling"] : [r.soort])) {
+        const pad = links["H" + r.hoofdstuk + "-" + s];
+        if (pad) ow += '<a class="open" href="' + esc(SITE + pad) + '">' + esc(s === "herhaling" ? T.openHerhaling : T.openFormatief) + " →</a>";
+      }
+    }
+    const vragen = (r.kern || []).map((v) => "<b>" + esc(v) + "</b>").concat((r.extra || []).map(esc)).join(", ");
+    uit.push('<tr class="' + kl.join(" ") + '" id="rij-' + i + '"><td class="wk">' + (nieuw ? wk : "") + '</td><td class="dag">' + esc(T.dagen[d.getDay()]) +
+      '</td><td class="datum">' + esc(kort(r.datum)) + (r.tot ? " – " + esc(kort(r.tot)) : "") + '</td><td class="onderwerp">' + ow +
+      '</td><td class="vragen" data-kop="' + esc(T.opgaven) + '">' + vragen + '</td><td class="opm">' + esc(r.opm || "") + "</td></tr>");
+  });
+  document.getElementById("rijen").innerHTML = uit.join("");
+}
+
+// De lessen op de site: dezelfde bron als de startpagina (de bestandsnamen in de repository).
+function linksUit(paden) {
+  const links = {};
+  for (const pad of paden) {
+    const m = pad.split("/").pop().match(/^H(\d+\.\d+[A-Z]?)-/i);
+    if (m && !links[m[1].toUpperCase()]) links[m[1].toUpperCase()] = pad;
+    const z = pad.split("/").pop().match(/^H(\d+)-les(?:son)?\d+-(herhaling|review|formatief|formative)(?=[-.])/i);
+    if (z) { const k = "H" + Number(z[1]) + "-" + (/^(herhaling|review)$/i.test(z[2]) ? "herhaling" : "formatief"); if (!links[k]) links[k] = pad; }
+  }
+  return links;
+}
+async function haalLessen() {
+  try { const c = JSON.parse(localStorage.getItem(CACHE_SLEUTEL) || "null"); if (c && Date.now() - c.tijd < CACHE_DUUR) return c.paden; } catch (e) {}
+  const r = await fetch("https://api.github.com/repos/" + GEBRUIKER + "/" + REPO + "/git/trees/main?recursive=1");
+  if (!r.ok) throw new Error("GitHub " + r.status);
+  const paden = (await r.json()).tree.filter((t) => t.type === "blob" && /\.html?$/i.test(t.path)).map((t) => t.path);
+  try { localStorage.setItem(CACHE_SLEUTEL, JSON.stringify({ tijd: Date.now(), paden })); } catch (e) {}
+  return paden;
+}
+// Altijd naar vandaag, ook na herladen (anders zet de browser de oude plek terug), en nog eens als het lettertype er is.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+function naarNu() { const nu = document.getElementById("rij-" + nuIndex); if (nu && !location.hash) nu.scrollIntoView({ block: "center" }); }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(naarNu);
+
+teken({});
+if (GEBRUIKER) haalLessen().then((paden) => teken(linksUit(paden)))
+  .catch(() => { document.getElementById("voet").textContent = T.geenLinks; }).finally(naarNu);
+else naarNu();
+</script>
+</body>
+</html>
